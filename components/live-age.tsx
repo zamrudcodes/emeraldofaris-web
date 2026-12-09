@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 
-// Birth date: January 1, 1993 at 04:30 WIB (UTC+7)
-// WIB is UTC+7, so 04:30 WIB = 21:30 UTC on Dec 31, 1992
+// Birth: 1 January 1993, 04:30 WIB (UTC+7).
+// Stored as a real instant: 04:30 WIB = 21:30 UTC on 31 December 1992.
 const BIRTH_DATE_UTC = new Date(Date.UTC(1992, 11, 31, 21, 30, 0));
+const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
 
 interface Duration {
     years: number;
@@ -15,15 +16,18 @@ interface Duration {
     seconds: number;
 }
 
+// Calculates the age in WIB for every visitor, so the result does not
+// depend on the visitor's own time zone.
 function calculateAge(birthDate: Date): Duration {
-    const now = new Date();
+    const now = new Date(Date.now() + WIB_OFFSET_MS);
+    const birth = new Date(birthDate.getTime() + WIB_OFFSET_MS);
 
-    let years = now.getFullYear() - birthDate.getFullYear();
-    let months = now.getMonth() - birthDate.getMonth();
-    let days = now.getDate() - birthDate.getDate();
-    let hours = now.getHours() - birthDate.getHours();
-    let minutes = now.getMinutes() - birthDate.getMinutes();
-    let seconds = now.getSeconds() - birthDate.getSeconds();
+    let years = now.getUTCFullYear() - birth.getUTCFullYear();
+    let months = now.getUTCMonth() - birth.getUTCMonth();
+    let days = now.getUTCDate() - birth.getUTCDate();
+    let hours = now.getUTCHours() - birth.getUTCHours();
+    let minutes = now.getUTCMinutes() - birth.getUTCMinutes();
+    let seconds = now.getUTCSeconds() - birth.getUTCSeconds();
 
     if (seconds < 0) {
         seconds += 60;
@@ -38,8 +42,10 @@ function calculateAge(birthDate: Date): Duration {
         days--;
     }
     if (days < 0) {
-        const prevMonthDate = new Date(now.getFullYear(), now.getMonth(), 0);
-        days += prevMonthDate.getDate();
+        const prevMonthLastDay = new Date(
+            Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0)
+        ).getUTCDate();
+        days += prevMonthLastDay;
         months--;
     }
     if (months < 0) {
@@ -65,8 +71,9 @@ export function LiveAge() {
     }, []);
 
     if (!age) {
-        // Render placeholder for SSR/hydration
-        return <span className="text-muted-foreground">Loading...</span>;
+        // Shown in the static HTML (for search engines and visitors without
+        // JavaScript) until the live counter loads in the browser.
+        return <span>Born 1 January 1993</span>;
     }
 
     return (

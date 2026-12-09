@@ -1,9 +1,31 @@
 import Link from "next/link";
 import { LiveAge } from "@/components/live-age";
 
+// Structured data (schema.org Person) helps search engines understand the page.
+const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Emeraldo Faris Aufar",
+    alternateName: "Emeraldo Faris",
+    url: "https://emeraldofaris.com",
+    jobTitle: ["Digital Marketer", "Software Engineer"],
+    description: "Digital marketer with 11+ years of experience and an aspiring software engineer.",
+    knowsAbout: ["Digital Marketing", "Software Engineering", "System Design"],
+    sameAs: [
+        "https://x.com/emeraldofaris",
+        "https://github.com/zamrudcodes",
+        "https://www.linkedin.com/in/emeraldofaris/",
+        "https://www.instagram.com/emeraldofaris/",
+    ],
+};
+
 export default function Page() {
     return (
         <div className="min-h-screen flex flex-col font-sans">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+            />
             {/* Header */}
             <header className="max-w-[1024px] mx-auto w-full px-12 py-8 flex justify-between items-center mb-6">
                 <Link
@@ -22,7 +44,7 @@ export default function Page() {
 
             {/* Main Content */}
             <main className="max-w-[1024px] mx-auto w-full px-12">
-                <h1 className="text-lg leading-7 font-normal text-[rgb(17,24,39)] mt-4 mb-1">About</h1>
+                <h1 className="text-lg leading-7 font-normal text-[rgb(17,24,39)] mt-4 mb-1">About Emeraldo Faris Aufar</h1>
 
                 <div className="space-y-4">
                     <p className="text-sm leading-6 text-[rgb(55,65,81)]">
@@ -58,6 +80,9 @@ export default function Page() {
                                     <Link href="https://rekobu.com" target="_blank" className="hover:text-[rgb(10,10,10)] transition-colors">
                                         Rekobu (Book Recommendation Website)
                                     </Link>
+                                </li>
+                                <li>
+                                    Ayam Goreng Pandawa (Newest Project)
                                 </li>
                             </ul>
                         </div>
