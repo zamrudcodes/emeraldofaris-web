@@ -82,7 +82,9 @@ export default function Page() {
                                     </Link>
                                 </li>
                                 <li>
-                                    Ayam Goreng Pandawa (Newest Project)
+                                    <Link href="https://www.instagram.com/ayamgorengpandawa" target="_blank" className="hover:text-[rgb(10,10,10)] transition-colors">
+                                        Ayam Goreng Pandawa (Restaurant, Newest Project)
+                                    </Link>
                                 </li>
                             </ul>
                         </div>
