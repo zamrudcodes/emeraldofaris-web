@@ -1,5 +1,8 @@
 import { ImageResponse } from 'next/og'
 
+// Required by `output: "export"`: generate this file once at build time.
+export const dynamic = "force-static";
+
 // Image metadata
 export const size = {
     width: 512,
