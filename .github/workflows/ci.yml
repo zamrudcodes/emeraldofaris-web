@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check static export output
+        run: |
+          test -f out/index.html
+          test -f out/404.html
+          test -f out/robots.txt
+          test -f out/sitemap.xml
+          test -f out/icon
+          grep -q "Emeraldo Faris" out/index.html
